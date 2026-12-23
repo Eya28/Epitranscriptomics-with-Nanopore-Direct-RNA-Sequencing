@@ -177,7 +177,7 @@ This enabled the classification of genes and transcripts according to their diff
 | Category | Tools |
 |---|---|
 | Sequencing technology | Oxford Nanopore Technologies (MinION, PromethION) |
-| Basecalling | Dorado |
+| Basecalling | Dorado (v1.4.0) in super-accuracy mode (rna004_130bps_sup@v5.3.0) |
 | Read processing | samtools |
 | Alignment | minimap2 |
 | Transcript quantification | NanoCount |
