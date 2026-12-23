@@ -75,7 +75,7 @@ The RNA002 dataset consisted of five experimental conditions with three biologic
 - FAST5 indexing using f5c.
 - Ionic-current event alignment using f5c eventalign.
 - Signal feature preparation using m6Anet dataprep.
-- Per-site m6A probability and modification stoichiometry inference using the pretrained m6Anet model.
+- Per-site m6A probability and modification stoichiometry inference using the pretrained m6Anet model.(Per-transcript m6A load was quantified as a Weighted Modification Ratio (WMR), following the m6AnetAnalyzer workflow (https://github.com/hannalee809/m6AnetAnalyzer))
 
 ### Downstream analysis
 
@@ -90,7 +90,7 @@ R-based analyses include:
 
 ## 2. RNA004 – PromethION Direct RNA Sequencing
 
-The RNA004 workflow was developed for raw POD5 sequencing data generated using ONT PromethION and RNA004 chemistry.
+The RNA004 workflow was developed for raw POD5 sequencing data generated using ONT PromethION and RNA004 chemistry. (
 
 Unlike RNA002, this workflow starts from raw signal data and includes basecalling and modification calling.
 
@@ -101,7 +101,7 @@ Dorado was used for RNA004 basecalling in super-accuracy mode, with integrated t
 Two complementary processing strategies were implemented:
 
 **All-modification workflow**
-- Basecalling using RNA004 modification models.
+- Basecalling using RNA004 modification models Dorado (v1.4.0) in super-accuracy mode (model rna004_130bps_sup@v5.3.0).
 - Simultaneous detection of multiple RNA modifications.
 - Alignment to GENCODE v49.
 - Generation of modification-aware BAM files (modBAM).
