@@ -65,17 +65,27 @@ The RNA002 dataset consisted of five experimental conditions with three biologic
 
 ### Sequence-level processing
 
+The RNA002 workflow starts from previously basecalled BAM files. To ensure consistency across samples and updated transcript annotations, reads were re-extracted and uniformly realigned against the GENCODE v49 transcript reference.
+
+A custom Bash/SLURM workflow automates the following steps:
+
 - BAM-to-FASTQ conversion using samtools.
-- Read alignment to GENCODE v49 using minimap2.
-- BAM sorting, indexing and alignment quality control.
-- Transcript-level abundance estimation using NanoCount, including probabilistic assignment of reads across transcript isoforms.
+- Read alignment to GENCODE v49 using minimap2 (`map-ont` preset).
+- Coordinate sorting and BAM indexing.
+- Alignment quality control using samtools (`quickcheck`, `flagstat` and `stats`).
+- Transcript-level abundance estimation using NanoCount, including probabilistic read assignment across transcript isoforms.
+- Aggregated quality-control reporting using MultiQC.
+
+The workflow processes multiple samples automatically from a sample list, with conditional execution to skip steps when existing outputs are available.
+
+All processing was performed in a Linux-based HPC environment using SLURM job scheduling.
 
 ### Signal-level m6A detection
 
 - FAST5 indexing using f5c.
 - Ionic-current event alignment using f5c eventalign.
 - Signal feature preparation using m6Anet dataprep.
-- Per-site m6A probability and modification stoichiometry inference using the pretrained m6Anet model.(Per-transcript m6A load was quantified as a Weighted Modification Ratio (WMR), following the m6AnetAnalyzer workflow (https://github.com/hannalee809/m6AnetAnalyzer))
+- Per-site m6A probability and modification stoichiometry inference using the pretrained m6Anet model.
 
 ### Downstream analysis
 
