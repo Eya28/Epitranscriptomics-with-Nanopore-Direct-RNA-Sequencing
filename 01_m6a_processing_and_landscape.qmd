@@ -1,0 +1,13 @@
+---
+title: "Direct RNA sequencing (RNA002): data processing and m6A modification landscape"
+format:
+  html:
+    toc: true
+    toc-depth: 2
+    code-fold: true
+editor: visual
+---
+
+
+This notebook processes direct RNA sequencing data (ONT RNA002) and characterises the m6A modification landscape across conditions. Input: data.site_proba.csv files produced by m6Anet / m6AnetAnalyzer (github.com/hannalee809/m6AnetAnalyzer). Sections: (1) data import and cleaning, (2) per-site modification probability distributions, (3) metatranscript distribution, (4) DRACH motif analysis, (5) differential modification using the Weighted Modification Ratio (WMR) workflow.
+Sample identities are coded S01–S15
