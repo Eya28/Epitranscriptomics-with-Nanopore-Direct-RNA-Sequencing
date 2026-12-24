@@ -7,3 +7,11 @@ Basecalls each POD5 directory listed in a list file (one path per line), sample 
   - minimap2 preset passed through (-x map-ont -N 10 -k 14)
 Each BAM is sorted and indexed in the same loop.
 Output: one sorted, indexed BAM + Dorado log per sample in dir_bam.
+
+
+# RNA004 BAM sort and index (SLURM, CPU)
+
+For each sample from a two-column bam_list.txt (sample_ID<TAB>bam_path):
+  1. Sort the Dorado BAM (samtools sort) - skipped if already sorted
+  2. Index it (samtools index) - skipped if index exists
+Standalone sorting utility: the DRACH basecalling script already sorts and indexes in-loop; use this one to (re)sort BAMs afterwards.
