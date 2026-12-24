@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/bin/bash 
 #SBATCH --job-name=dorado3_bamSorting
 #SBATCH --output=/path/to/slurm_logs/dorado3_bamSorting.out
 #SBATCH --error=/path/to/slurm_logs/dorado3_bamSorting.err
