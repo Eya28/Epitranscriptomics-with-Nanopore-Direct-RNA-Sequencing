@@ -137,7 +137,7 @@ ggsave("figure2_motif_violin.png", p, width = 9, height = 11,
 
 
 -------------------------------------------------------------------
-(Figure) Bar chart: sites per motif with "% | Δ probability" labels
+##(Figure) Bar chart: sites per motif with "% | Δ probability" labels
 -------------------------------------------------------------------
 motif_table_plot <- motif_table %>%
   arrange(n) %>%
