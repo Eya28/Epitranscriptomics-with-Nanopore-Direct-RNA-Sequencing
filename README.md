@@ -43,7 +43,7 @@ nanopore-rna-modification-analysis/
 ├── RNA002/
 │   ├── 01_basecalling_alignment/
 │   ├── 02_modification_detection/
-│   └── 03_downstream_R/
+│   └── 03_analysis_R/
 │
 ├── RNA004/
 │   ├── 01_basecalling_alignment/
