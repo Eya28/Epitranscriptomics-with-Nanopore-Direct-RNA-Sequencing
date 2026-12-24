@@ -1,4 +1,4 @@
-# RNA004 basecalling with Dorado - all modification models (SLURM, GPU)
+# RNA004 basecalling with Dorado: all modification models (SLURM, GPU)
 
 Basecalls each POD5 directory listed in a list file (one path per line), extracting the sample name from the path, with:
  - model rna004_130bps_sup@v5.3.0
