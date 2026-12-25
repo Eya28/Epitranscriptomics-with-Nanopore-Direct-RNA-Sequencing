@@ -1,1 +1,8 @@
-# To be added
+- DSS_analysis.R: differential modification testing (DML/DMR) per contrast
+- PCA.R:  PCA of modification levels across samples
+- consensus_plot.R: comparison of consensus modification sites between conditions
+- Modification_fraction_barplots.R: mean modification-fraction plots per modification type
+- Metagene_m6a.R: metagene profiles across transcript regions
+- DSS_shared_site_heatmaps.R: heatmaps of shared modification sites
+- Enrichment_analysis.R: functional enrichment of genes with differential modification
+- Multi_omics_integration_m6a.R : integration with gene-level expression results
