@@ -1,4 +1,4 @@
-# RNA004 basecalling with Dorado: DRACH-restricted m6A model (SLURM, GPU)
+# Basecalling with Dorado: DRACH-restricted m6A model (SLURM, GPU)
 
 Basecalls each POD5 directory listed in a list file (one path per line), sample name extracted from the path, with:
   - model rna004_130bps_sup@v5.3.0
@@ -9,7 +9,7 @@ Each BAM is sorted and indexed in the same loop.
 Output: one sorted, indexed BAM + Dorado log per sample in dir_bam.
 
 
-# RNA004 BAM sort and index (SLURM, CPU)
+# BAM sort and index (SLURM, CPU)
 
 For each sample from a two-column bam_list.txt (sample_ID<TAB>bam_path):
   1. Sort the Dorado BAM (samtools sort) - skipped if already sorted
