@@ -1,4 +1,4 @@
-# RNA002 alignment & transcript quantification pipeline (SLURM)
+# Alignment & transcript quantification pipeline 
 
 Per sample (read from a two-column bam_list.txt: sample_ID<TAB>bam_path):
  1. BAM -> FASTQ (samtools fastq)
