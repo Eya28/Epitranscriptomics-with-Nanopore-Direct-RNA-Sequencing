@@ -45,7 +45,6 @@ set.seed(1234)
 theme_set(theme_bw(base_size = 11) +
           theme(text = element_text(family = "Liberation Sans")))
 
-# ---- helpers ----
 
 get_hallmark <- function() {
   h <- msigdbr(species = "Homo sapiens", category = "H")
@@ -115,7 +114,7 @@ write_res <- function(obj, path) {
 save_png <- function(p, stem, w = 8, h = 6)
   ggsave(paste0(stem, ".png"), p, width = w, height = h, dpi = dpi, bg = "white")
 
-# ---- enrichment ----
+# enrichment
 
 run_gsea <- function(ranked, hallmark) {
   list(
@@ -146,7 +145,7 @@ run_ora <- function(genes, universe, hallmark) {
               minGSSize = min_gs, maxGSSize = max_gs), error = function(e) NULL))
 }
 
-# ---- plots ----
+# plots
 
 wrap_axis <- function(width = 40)
   scale_y_discrete(labels = function(x)
@@ -202,7 +201,7 @@ plot_ora_dot <- function(o, title, stem) {
   save_png(p, stem, w = 9, h = dot_height(n))
 }
 
-# ---- driver ----
+# driver 
 
 dir.create(file.path(out_dir, "tables"),  recursive = TRUE, showWarnings = FALSE)
 dir.create(file.path(out_dir, "figures"), recursive = TRUE, showWarnings = FALSE)
