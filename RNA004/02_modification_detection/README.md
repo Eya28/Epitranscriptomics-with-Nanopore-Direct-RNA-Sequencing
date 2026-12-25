@@ -19,3 +19,21 @@ Runs `modkit pileup` on every sorted BAM to produce one bgzipped bedMethyl file 
 The --filter-threshold values are the minima computed by RNA004_modkit_thresholds.sh - keep the two consistent.
 
 Requirements: modkit binary (path below); BAMs sorted and indexed
+
+
+# BedMethyl -> DSS input files (SLURM, CPU)
+
+For each <sample>_mod.bed.gz pileup: extracts one tab-separated file per modification type (positions with coverage >= 5 reads), in the format expected by the DSS differential-modification analysis.
+Modifications extracted:
+-   a     = m6A                  -> *_dss_a.txt
+-   17596 = m6A alternative code -> *_dss_17596.txt
+-   69426 = ac4C / alt. A mod    -> *_dss_69426.txt
+-   m     = 5mC                  -> *_dss_m.txt
+-   19228 = C modification       -> *_dss_19228.txt
+-   19229 = G modification       -> *_dss_19229.txt
+-   17802 = pseudouridine         -> *_dss_17802.txt
+-   19227 = T modification       -> *_dss_19227.txt
+
+
+Requirements:
+input: bedMethyl files from RNA004_modkit_pileup.sh
