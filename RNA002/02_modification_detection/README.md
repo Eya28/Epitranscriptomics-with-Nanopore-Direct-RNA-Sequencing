@@ -1,4 +1,4 @@
-# RNA002 m6A modification detection with f5c + m6Anet (SLURM)
+# m6A modification detection with f5c + m6Anet 
 
 Per sample (read from a four-column list file:
 sample_ID<TAB>fast5_dir<TAB>fastq<TAB>sorted_bam):
