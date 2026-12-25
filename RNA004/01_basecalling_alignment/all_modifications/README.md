@@ -1,4 +1,4 @@
-# RNA004 basecalling with Dorado: all modification models (SLURM, GPU)
+# Basecalling with Dorado: all modification models (SLURM, GPU)
 
 Basecalls each POD5 directory listed in a list file (one path per line), extracting the sample name from the path, with:
  - model rna004_130bps_sup@v5.3.0
@@ -13,7 +13,7 @@ conda env: m6anet_env (Dorado binary called by absolute path)
 
 
 
-# RNA004 post-alignment processing: sort, QC, NanoCount, MultiQC (SLURM)
+# Post-alignment processing: sort, QC, NanoCount, MultiQC (SLURM)
 
 For each sample from a two-column bam_list.txt (sample_ID<TAB>bam_path):
 1. Sort and index the Dorado BAM (samtools sort / index)
