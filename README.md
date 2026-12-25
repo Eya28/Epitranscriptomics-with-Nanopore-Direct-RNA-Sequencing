@@ -53,9 +53,8 @@ nanopore-rna-modification-analysis/
 │   ├── 02_modification_detection/
 │   └── 03_downstream_R/
 │
-├── Gene expression (shared) /
-│   └── gene_expression_analysis_DESeq.qmd
-│
+├── Gene_expression_analysis_(shared).R /
+│   
 └── README.md
 ```
 
