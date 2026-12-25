@@ -6,7 +6,7 @@ This repository contains bioinformatics workflows and downstream analysis script
 
 The project focuses on the computational analysis of Oxford Nanopore Technologies (ONT) direct RNA sequencing data for the detection, quantification and differential analysis of RNA modifications, and their integration with gene expression.
 
-Two ONT direct RNA sequencing chemistries were investigated: **RNA002 (MinION)** and **RNA004 (PromethION)**. The workflows cover sequence processing, transcript quantification, RNA modification detection, differential modification analysis, differential gene expression and downstream biological interpretation.
+Two ONT direct RNA sequencing chemistries were investigated: **RNA002 (MinION)** and **RNA004 (PromethION)**. The workflows cover sequence processing, transcript quantification, RNA modification detection, differential modification analysis, differential gene expression, enrichment analysis and downstream biological interpretation.
 
 While the RNA002 workflow focuses on m6A detection using m6Anet, the RNA004 workflow extends the analysis to multiple RNA modifications using Dorado and modkit.
 
@@ -38,7 +38,7 @@ A separate DRACH-context m6A workflow is also implemented for more targeted anal
 ## Repository Structure
 
 ```text
-nanopore-rna-modification-analysis/
+nanopore-direct-rna-seq-analysis/
 │
 ├── RNA002/
 │   ├── 01_basecalling_alignment/
@@ -58,7 +58,7 @@ nanopore-rna-modification-analysis/
 └── README.md
 ```
 
-## 1. RNA002 – MinION Direct RNA Sequencing
+## 1. RNA002: MinION Direct RNA Sequencing
 
 The RNA002 dataset consisted of five experimental conditions with three biological replicates per condition. Existing basecalled BAM files were reprocessed to ensure consistent alignment against the GENCODE v49 transcript reference.
 
@@ -97,10 +97,9 @@ R-based analyses include:
 - Transcript-level m6A load quantification using the Weighted Modification Ratio (WMR).
 - Differential methylation comparisons and visualisation.
 
-## 2. RNA004 – PromethION Direct RNA Sequencing
+## 2. RNA004: PromethION Direct RNA Sequencing
 
-The RNA004 workflow was developed for raw POD5 sequencing data generated using ONT PromethION and RNA004 chemistry. (
-
+The RNA004 workflow was developed for raw POD5 sequencing data generated using ONT PromethION and RNA004 chemistry.
 Unlike RNA002, this workflow starts from raw signal data and includes basecalling and modification calling.
 
 ### Sequence processing and basecalling
@@ -171,7 +170,7 @@ Starting from NanoCount transcript-level count tables, the workflow includes:
 - PCA and heatmap visualisation.
 - Volcano plots and differential expression result tables.
 
-Differential expression results were also used for downstream pathway enrichment analysis, including Gene Set Enrichment Analysis (GSEA) using Reactome pathways.
+Differential expression results were also used for downstream pathway enrichment analysis, including Gene Set Enrichment Analysis (GSEA) and ORA (Over-Representation Analysis). 
 
 ## 4. Integration of Epitranscriptomic and Transcriptomic Data
 
@@ -194,7 +193,7 @@ This enabled the classification of genes and transcripts according to their diff
 | Multi-modification detection | Dorado, modkit |
 | Differential modification | DSS |
 | Differential expression | DESeq2 |
-| Pathway enrichment | ReactomePA |
+| Pathway enrichment | ReactomePA, KEGG pathways, GO Biological Process,MSigDB Hallmark  |
 | Programming | R, Bash |
 | Reporting | Quarto |
 | Computing | Linux, HPC, SLURM |
@@ -210,5 +209,8 @@ The repository documents the computational scripts, processing steps and downstr
 Raw sequencing data, patient-derived data and confidential research materials are not included in this repository.
 
 The repository is intended to document the computational workflows and analysis approaches. Reproduction of the analyses requires the corresponding input datasets, reference files and software dependencies.
+
+##note: 
+These workflows were developed as part of a Master's thesis and are shared in the spirit of open science. They may contain bugs or suboptimal design choices so feedback and corrections are welcome via GitHub issues.
 
 
