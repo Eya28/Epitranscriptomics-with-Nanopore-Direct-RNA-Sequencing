@@ -40,9 +40,8 @@ dmr_gene_agg <- "max"
 save_svg   <- FALSE
 dpi        <- 150
 
-# ---- helpers ----
 
-# case-insensitive dir/file resolution (folders are sometimes m6a, sometimes m6A)
+
 resolve_dir <- function(dir) {
   if (dir.exists(dir)) return(dir)
   parent <- dirname(dir); leaf <- basename(dir)
@@ -100,7 +99,7 @@ normalise_deseq_id <- function(ids, level) {
   out
 }
 
-# ---- loaders ----
+# loaders 
 
 load_dml <- function(path) {
   d <- fread(path, showProgress = FALSE, data.table = FALSE)
@@ -135,7 +134,7 @@ load_deseq <- function(root, tag, level) {
     stringsAsFactors = FALSE)
 }
 
-# ---- merge + classify ----
+#merge + classify 
 
 collapse_meth <- function(meth, level, is_dml) {
   key <- if (level == "transcript") "enst" else "ensg"
@@ -182,7 +181,7 @@ merge_and_classify <- function(meth_collapsed, deseq, level, is_dml, de_thr) {
   merged
 }
 
-# ---- plot ----
+#  plot 
 
 build_plot <- function(merged, tag, level_label, de_thr, g1, g2) {
   m <- merged[is.finite(merged$meth_diff) & is.finite(merged$gene_log2fc), ]
@@ -261,7 +260,7 @@ save_fig <- function(p, stem, w = 7, h = 6) {
   if (save_svg) ggsave(paste0(stem, ".svg"), p, width = w, height = h)
 }
 
-# ---- driver ----
+#  driver 
 
 dir.create(file.path(out_dir, "figures"), recursive = TRUE, showWarnings = FALSE)
 dir.create(file.path(out_dir, "tables"),  recursive = TRUE, showWarnings = FALSE)
