@@ -180,6 +180,11 @@ For selected experimental contrasts, changes in m6A modification rates were comp
 
 This enabled the classification of genes and transcripts according to their differential modification and expression patterns, providing a framework for investigating relationships between epitranscriptomic regulation and gene expression.
 
+## 5. Nextflow Version of the RNA004 Workflow
+
+A Nextflow port of the RNA004 processing scripts is available in [`nextflow/`](nextflow/). It covers basecalling, BAM sorting and QC, transcript quantification, modkit pileup and DSS analysis. The original Bash/SLURM scripts are unchanged.
+
+
 ## Tools and Technologies
 
 | Category | Tools |
